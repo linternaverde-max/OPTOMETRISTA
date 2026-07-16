@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptoKardex - Registro de Pacientes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-eye logo-icon"></i>
+                <h2>OptoKardex</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-target="dashboard">
+                    <i class="fa-solid fa-users"></i> Pacientes
+                </button>
+                <button class="nav-btn" data-target="add-patient">
+                    <i class="fa-solid fa-user-plus"></i> Nuevo Registro
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view-section active">
+                <header class="section-header">
+                    <h1>Directorio de Pacientes</h1>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="searchPatient" placeholder="Buscar paciente...">
+                    </div>
+                </header>
+                <div class="patients-grid" id="patientsList">
+                    <!-- Patient cards will be rendered here dynamically -->
+                </div>
+            </section>
+
+            <!-- Add/Edit Patient Form View -->
+            <section id="add-patient" class="view-section">
+                <header class="section-header">
+                    <h1 id="formTitle">Nuevo Registro Clínico</h1>
+                </header>
+                <form id="patientForm" class="clinical-form">
+                    <input type="hidden" id="patientId">
+                    
+                    <!-- Datos Personales -->
+                    <fieldset class="form-group">
+                        <legend><i class="fa-solid fa-address-card"></i> Datos Personales</legend>
+                        <div class="form-row">
+                            <div class="input-group full-width">
+                                <label for="fullName">Nombre Completo</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="age">Edad</label>
+                                <input type="number" id="age" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="phone">Teléfono</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="email">Correo Electrónico</label>
+                                <input type="email" id="email">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Refracción / Medición Visual -->
+                    <fieldset class="form-group">
+                        <legend><i class="fa-solid fa-glasses"></i> Medición Visual (Refracción)</legend>
+                        
+                        <div class="eye-measurements">
+                            <!-- Ojo Derecho (OD) -->
+                            <div class="eye-card">
+                                <h3>Ojo Derecho (OD)</h3>
+                                <div class="measure-grid">
+                                    <div class="input-group">
+                                        <label for="odEsfera">Esfera (Sph)</label>
+                                        <input type="text" id="odEsfera" placeholder="Ej. -1.25">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="odCilindro">Cilindro (Cyl)</label>
+                                        <input type="text" id="odCilindro" placeholder="Ej. -0.50">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="odEje">Eje (Axis)</label>
+                                        <input type="text" id="odEje" placeholder="Ej. 180°">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="odAdicion">Adición (Add)</label>
+                                        <input type="text" id="odAdicion" placeholder="Ej. +2.00">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="odAV">Agudeza Visual (AV)</label>
+                                        <input type="text" id="odAV" placeholder="Ej. 20/20">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="odDP">Dist. Pupilar (DP)</label>
+                                        <input type="text" id="odDP" placeholder="Ej. 31mm">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Ojo Izquierdo (OI) -->
+                            <div class="eye-card">
+                                <h3>Ojo Izquierdo (OI)</h3>
+                                <div class="measure-grid">
+                                    <div class="input-group">
+                                        <label for="oiEsfera">Esfera (Sph)</label>
+                                        <input type="text" id="oiEsfera" placeholder="Ej. -1.00">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="oiCilindro">Cilindro (Cyl)</label>
+                                        <input type="text" id="oiCilindro" placeholder="Ej. -0.75">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="oiEje">Eje (Axis)</label>
+                                        <input type="text" id="oiEje" placeholder="Ej. 175°">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="oiAdicion">Adición (Add)</label>
+                                        <input type="text" id="oiAdicion" placeholder="Ej. +2.00">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="oiAV">Agudeza Visual (AV)</label>
+                                        <input type="text" id="oiAV" placeholder="Ej. 20/20">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="oiDP">Dist. Pupilar (DP)</label>
+                                        <input type="text" id="oiDP" placeholder="Ej. 32mm">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Detalles de Consulta -->
+                    <fieldset class="form-group">
+                        <legend><i class="fa-solid fa-stethoscope"></i> Detalles de la Consulta</legend>
+                        <div class="form-row">
+                            <div class="input-group full-width">
+                                <label for="studies">Estudios Solicitados</label>
+                                <textarea id="studies" rows="2" placeholder="Estudios adicionales solicitados al paciente..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group full-width">
+                                <label for="diagnosis">Diagnóstico / Notas</label>
+                                <textarea id="diagnosis" rows="3" placeholder="Observaciones clínicas..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row split">
+                            <div class="input-group">
+                                <label for="cost">Costo de Consulta ($)</label>
+                                <input type="number" id="cost" min="0" step="0.01" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="consultDate">Fecha de Consulta</label>
+                                <input type="date" id="consultDate" required>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Próxima Cita -->
+                    <fieldset class="form-group">
+                        <legend><i class="fa-regular fa-calendar-check"></i> Próxima Cita</legend>
+                        <div class="form-row split">
+                            <div class="input-group">
+                                <label for="nextApptDate">Fecha de Próxima Cita</label>
+                                <input type="date" id="nextApptDate">
+                            </div>
+                            <div class="input-group full-width">
+                                <label for="nextApptReason">Motivo / Qué se verá en la cita</label>
+                                <input type="text" id="nextApptReason" placeholder="Ej. Revisión de adaptación de lentes">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelForm">Cancelar</button>
+                        <button type="submit" class="btn-primary"><i class="fa-solid fa-save"></i> Guardar Registro</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Kardex View (Patient Details) -->
+            <section id="kardex-view" class="view-section">
+                <header class="section-header">
+                    <button class="btn-back" id="backToDashboard"><i class="fa-solid fa-arrow-left"></i> Volver</button>
+                    <h1>Kardex Clínico</h1>
+                </header>
+                <div class="kardex-container" id="kardexContent">
+                    <!-- Kardex details will be rendered here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
